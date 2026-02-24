@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <!-- daisyui connect -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google font connected -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <!-- connected css file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- font Awesome cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header class="w-[80%] mx-auto py-5 sm:py-10 text-center sm:text-start">
+        <h2 class="text-3xl font-bold text-[20px] sm:text-2xl">Job Application Tracker</h2>
+        <div class="grid grid-cols-3 gap-5 mt-5 p-3">
+            <div class=" bg-slate-200 p-3 rounded-lg">
+                <p class="font-bold">Total</p>
+                <p id="totalCount" class="font-semibold">0</p>
+            </div>
+            <div class=" bg-slate-200 p-3 rounded-lg">
+                <p class="font-bold">Interview</p>
+                <p id="interCount" class="font-semibold text-green-500">0</p>
+            </div>
+            <div class=" bg-slate-200 p-3 rounded-lg">
+                <p class="font-bold">Rejected</p>
+                <p id="rejCount" class="font-semibold text-red-500">0</p>
+            </div>
+        </div>
+        <hr class="text-[#E6E7E9] mt-5 sm:mt-10">
+    </header>
+
+    <main class="w-[80%] mx-auto">
+        <div class="flex justify-between items-center">
+            <h2 class="sm:text-xl font-semibold">Available Jobs</h2>
+            <p class="text-[#64748B] text-[14px] sm:text-[16px]"><span class="availJobs">0</span></p>
+        </div>
+
+        <div class="space-x-3 mt-4">
+            <button onclick="toggleStyle('btnAll')" class="btn h-full py-1 btn-primary" id="btnAll">All</button>
+            <button onclick="toggleStyle('interview-con')" class="btn h-full py-1 btn-primary btn-soft"
+                id="interview-con">Interview</button>
+            <button onclick="toggleStyle('rejBtn')" class="btn h-full py-1 btn-primary btn-soft"
+                id="rejBtn">Rejected</button>
+        </div>
+
+        <!-- All Jobs Section -->
+        <section id="alContainer" class="mt-12 mb-6 space-y-20">
+
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">Mobile First Corp</h3>
+                        <p class="job-title text-[16px] text-gray-500">React Native Developer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Remote • Full-time • 130,000 BDT - 175,000
+                            BDT</p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Build cross-platform mobile applications
+                            using React Native. Work on products used by millions.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">NovaStack Systems</h3>
+                        <p class="job-title text-[16px] text-gray-500">Machine Learning Engineer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Remote • Full-time • $120,000 - $160,000</p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Build and deploy machine learning models to
+                            solve real-world data problems and improve product intelligence.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">CloudNet Solutions</h3>
+                        <p class="job-title text-[16px] text-gray-500">Frontend Developer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Dhaka • Full-time • 80,000 BDT - 120,000 BDT
+                        </p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Develop modern, responsive web applications
+                            using React and Tailwind CSS.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">NextGen Soft</h3>
+                        <p class="job-title text-[16px] text-gray-500">Backend Engineer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Chattogram • Full-time • 90,000 BDT - 140,000
+                            BDT</p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Design and maintain scalable APIs and
+                            database systems for enterprise clients.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">PixelCraft Studio</h3>
+                        <p class="job-title text-[16px] text-gray-500">UI/UX Designer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Remote • Contract • $2,000 - $3,000 /month
+                        </p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Create intuitive and visually engaging user
+                            interfaces for web and mobile apps.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">TechWave Ltd</h3>
+                        <p class="job-title text-[16px] text-gray-500">Full Stack Developer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Dhaka • Full-time • 100,000 BDT - 160,000 BDT
+                        </p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Work with MERN stack to build and maintain
+                            high-performance web platforms.
+                        </p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">Innova Apps</h3>
+                        <p class="job-title text-[16px] text-gray-500">Flutter Developer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Remote • Full-time • $90,000 - $120,000</p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Develop high-quality cross-platform mobile
+                            apps with clean architecture and state management.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+            <div class="flex justify-between cards">
+                <div>
+                    <div>
+                        <h3 class="company-Name text-[18px] font-bold">SkyBridge Technologies</h3>
+                        <p class="job-title text-[16px] text-gray-500">DevOps Engineer</p>
+                    </div>
+                    <div>
+                        <p class="job-type my-3 text-[14px] text-gray-500">Remote • Full-time • $110,000 - $150,000</p>
+                        <div class="btn btn-disabled mb-3 border-2 status w-fit">Not Applicable</div>
+                        <p class="job-description text-[14px] text-gray-700">Manage CI/CD pipelines, cloud
+                            infrastructure, and deployment processes to ensure scalable and secure applications.</p>
+                    </div>
+                    <div class="mt-4 space-x-2">
+                        <button class="btn text-green-500 border-[2px] border-green-500 interviewBtn">INTERVIEW</button>
+                        <button class="btn text-red-500 border-[2px] border-red-500 rejectBtn">REJECTED</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn h-fit py-2 w-fit text-red-500 deleteBtn"><i
+                            class="fa-solid fa-trash-can"></i></button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- No Jobs Section -->
+        <section id="noJob" class="text-center mt-32 hidden">
+            <div class="flex items-center justify-center">
+                <img src="jobs.png" class="w-fit" alt="">
+            </div>
+            <h3 class="text-2xl font-bold mt-5">No jobs Available</h3>
+            <p class="text-[#64748B]">Check back soon for new job opportunities</p>
+        </section>
+
+        <!-- Filtered Section -->
+        <section id="filtered-section0" class="hidden">
+            <div id="filtered-section" class="hidden mt-12 mb-6 space-y-20">
+            </div>
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
